@@ -41,7 +41,7 @@ negafix 是第三方 skill（上游 Ihor Orlovskyi v1.2.1，MIT）加本地中�
 
 | Skill | 版本 |
 |---|---|
-| memory-hygiene | 1.0.0 |
+| memory-hygiene | 1.1.0 |
 | ask-first | 7 |
 | strategic-coding | 1.0.0 |
 | research-intake | 1.0.0 |

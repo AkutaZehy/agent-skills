@@ -93,7 +93,7 @@ ok('negafix changelog records the local patch', has('skills/negafix/CHANGELOG.md
 
 // ── skill 版本表与 frontmatter 一致（版本叙述不漂移） ──
 const versionRows = {
-  'memory-hygiene': '1.0.0',
+  'memory-hygiene': '1.1.0',
   'ask-first': '7',
   'strategic-coding': '1.0.0',
   'research-intake': '1.0.0',

@@ -18,7 +18,7 @@
 
 | Skill | 功能 | 附注 | 详细说明 |
 |---|---|---|---|
-| [memory-hygiene](skills/memory-hygiene/) | 给 agent 的记忆文件定写作纪律：记忆会喂给之后每一个会话，写坏一句就污染一次。只记终态和可复用的坑，流水账、失败叙事、被否过程一律不进；负向指令会反向注入错误（LLM 没有抑制机制），要写就同句配正向替代。README/计划/报告这类功能文同受管辖，博客日记豁免。出处是 2026-09-13 跨 10 项目 91 个记忆文件的审计 | 版本 1.0.0 | [README](skills/memory-hygiene/README.md) |
+| [memory-hygiene](skills/memory-hygiene/) | 给 agent 的记忆文件定写作纪律：记忆会喂给之后每一个会话，写坏一句就污染一次。只记终态和可复用的坑，流水账、失败叙事、被否过程一律不进；负向指令会反向注入错误（LLM 没有抑制机制），要写就同句配正向替代。README/计划/报告这类功能文同受管辖，博客日记豁免。另审防御性表述：确定性的“不能”保留，决策级对冲改终态，不可验证且不影响决策的断言删除。出处是 2026-09-13 跨 10 项目 91 个记忆文件的审计 | 版本 1.1.0 | [README](skills/memory-hygiene/README.md) |
 | [test-hygiene](skills/test-hygiene/) | 遵循测试驱动开发（TDD）纪律写测试与审测试：每条测试先见红色输出再写实现，没红过的测试不算存在；期望值只来自规格与领域样例，抄实现输出写出来的只是确认器；审测试用突变判据——说不出一条测试能杀死哪个变异体就删；另有写实现与写测试的上下文隔离、验证口径（行覆盖必要不充分，e2e 要取证外部世界） | 版本 1.0.0 | [SKILL](skills/test-hygiene/SKILL.md) |
 | [shell-hygiene](skills/shell-hygiene/) | Windows 上经 Git Bash 跑命令的操作手册：MSYS 会把 `/c` 改写成盘符路径、PowerShell 5.1 与 pwsh 7 写文件默认编码不同、`python -c` 引号转义是重灾区——每条坑给正例反例与本机实测值，破坏性操作先备份回滚；oneshot 六项预检；第 11 节输出落盘与批量纪律 | 版本 1.0.0；实测值来自本机 Windows/Git Bash | [README](skills/shell-hygiene/README.md) |
 | [negafix](skills/negafix/) | 清除 AI 腔的文字卫生：消除"it's not just X, it's Y"式负向排比，改用正向陈述；针对中文特化——祈使负向（"不要xxx"）必须同句配正向替代，另加破折号密度与抽象名词化两段机械检测（阈值取自 152 个 rollout 实测） | 版本 1.2.1+local.2（上游 v1.2.1，MIT + 本地中文检测段） | [SKILL](skills/negafix/SKILL.md) |

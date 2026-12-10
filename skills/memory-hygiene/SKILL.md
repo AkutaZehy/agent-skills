@@ -1,7 +1,7 @@
 ---
 name: memory-hygiene
-version: "1.0.0"
-description: Use when writing or editing memory files (auto-memory MEMORY.md and per-project memory/*.md), when a session produced decisions worth persisting, or when the user asks to review/curate/prune memories. Enforces positive framing, terminal-state over narrative, and size budgets so memories stay load-bearing instead of becoming session logs. Also governs functional prose (READMEs, plans, reports, docs): pair imperative negatives with a same-sentence positive alternative; human-voice prose (blogs, diaries) stays exempt.
+version: "1.1.0"
+description: Use when writing or editing memory files (auto-memory MEMORY.md and per-project memory/*.md), when a session produced decisions worth persisting, or when the user asks to review/curate/prune memories. Enforces positive framing, terminal-state over narrative, and size budgets so memories stay load-bearing instead of becoming session logs. Also governs functional prose (READMEs, plans, reports, docs): pair imperative negatives with a same-sentence positive alternative; human-voice prose (blogs, diaries) stays exempt. Audits defensive hedges: keep deterministic limits, rewrite decision-level hedges to terminal state, delete unverifiable claims that change no decision.
 ---
 
 # Memory Hygiene
@@ -36,7 +36,7 @@ When a negative constraint is unavoidable (true edge cases, existing-behavior wa
 
 **Minimal failure traces.** A lesson earns its place by its trigger condition and detection method, not by how badly it went. Keep: the rule, the one-line evidence ("30K 训练作废" suffices), the check that catches it early. Drop: multi-paragraph incident reconstructions, blame/tone words ("被点名批评", "连续三轮", "浪费"), and verbatim bad examples (one masked reference is enough — a quoted bad commit message re-teaches the bad pattern every recall). The user's verbatim words for preferences and standards are the exception: quote them, they are ground truth.
 
-**Gate predictions behind the evidence.** Record uncertainty as uncertainty ("归因收敛到 X 或 Y，未分解"), and retire guesses the moment data lands — a disproven hypothesis left in memory re-fights the battle next session.
+**Record the terminal state, not a standing hedge.** A genuine unresolved attribution gets one low-priority line with a falsification condition ("归因收敛到 X 或 Y；判别=…；不阻塞主线"); delete a claim that is unverifiable and changes no decision. Retire guesses the moment data lands — a disproven hypothesis left in memory re-fights the battle next session.
 
 ## Where a memory goes
 
@@ -78,7 +78,8 @@ A memory leaves the index by being filtered out at generation time; the file sta
 
 1. Size: `wc -c */memory/*.md` — anything over the ~8KB soft cap is a rewrite candidate.
 2. Negative density: grep for 不要|禁止|避免|不得|别再|严禁|never|don't — each hit is a rewrite candidate unless paired with its positive alternative.
-3. Narrative smell: grep for 被点名|教训|作废|浪费|错误|事故 — keep the rule, compress the story.
-4. Stale hooks: expired deadlines, superseded versions, "待办" already done — update or delete.
-5. Structural damage: frontmatter interrupted by body text, stray line-number prefixes (e.g. a literal `29\t`), broken list lines in MEMORY.md.
-6. Verify against the session log when a memory claims "user said/decided" — in ZCode, rollout files live under `~/.zcode/cli/rollout/`.
+3. Defensive hedges: grep for 不能|无法|未验证|待验证 — keep deterministic facts and genuine limits; rewrite a decision-level hedge into terminal state plus one falsification condition; delete an unverifiable claim that changes no decision.
+4. Narrative smell: grep for 被点名|教训|作废|浪费|错误|事故 — keep the rule, compress the story.
+5. Stale hooks: expired deadlines, superseded versions, "待办" already done — update or delete.
+6. Structural damage: frontmatter interrupted by body text, stray line-number prefixes (e.g. a literal `29\t`), broken list lines in MEMORY.md.
+7. Verify against the session log when a memory claims "user said/decided" — in ZCode, rollout files live under `~/.zcode/cli/rollout/`.
