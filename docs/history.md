@@ -19,7 +19,7 @@
 - **askfirst-gate.dsh.js(DSH 变体)**:v7 时代实现;2026-11-28 退役至 [deprecated/](../deprecated/)。配套 test-gate.dsh.js(84 例)与 test-sync.js(56 项契约守卫)保留在树内,守卫指向退役副本防误改。
 - **browser-route.js**:2026-10-30 新增(尾部注入采纳率高于首位的实测支撑)。
 - **bash-lint.js**:2026-11-25 新增(五项预检 R1-R5);测试用例待补。
-- **post-compact.js**:2026-12-11 新增(SessionStart/matcher compact,压缩后注入工具自检);测试台 test-post-compact.js 9 例;随 `--hooks` 安装。
+- **post-compact.js**:2026-12-11 新增(SessionStart 不写 matcher,压缩后注入工具自检);测试台 test-post-compact.js 9 例;随 `--hooks` 安装。
 
 ## templates
 

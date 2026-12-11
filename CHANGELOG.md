@@ -6,7 +6,7 @@
 
 ## 2026-12-11 · 新增 post-compact hook：压缩后自检注入
 
-1. **`hooks/post-compact.js`（新增，ZCode 单变体）**——注册到 `SessionStart`、matcher `compact`，压缩完成后注入四行自检：可用工具以本轮工具表为准（deferred 工具走 `LocalToolSearch`）；断言工具不可用前先实际调用一次验证；AGENTS.md / 记忆索引 / skills 清单已由 harness 重新注入；压缩前读过的文件只剩占位需重新 Read。依据：压缩只保留模型生成的摘要，工具调用轨迹消失；2026-12-11 会话审计中出现压缩后连续三轮自称"没有挂载 Bash"，而同一轮请求的工具表里 Bash / Read / Write / Edit 全在，且此前实际调用过 Bash 5 次。
+1. **`hooks/post-compact.js`（新增，ZCode 单变体）**——注册到 `SessionStart`（不写 matcher，启动与压缩后都注入；文案对两种情形都成立），注入四行自检：可用工具以本轮工具表为准（deferred 工具走 `LocalToolSearch`）；断言工具不可用前先实际调用一次验证；AGENTS.md / 记忆索引 / skills 清单由 harness 注入；压缩前读过的文件只剩占位需重新 Read。依据：压缩只保留模型生成的摘要，工具调用轨迹消失；2026-12-11 会话审计中出现压缩后连续三轮自称"没有挂载 Bash"，而同一轮请求的工具表里 Bash / Read / Write / Edit 全在，且此前实际调用过 Bash 5 次。
 2. **`hooks/test-post-compact.js`（新增，9 例）**——检查 JSON 契约（`hookSpecificOutput.hookEventName` / `additionalContext`）、四行文案要点、空 stdin 仍能在超时前输出、输出不含绝对用户路径与私有项目名。负向对照：拿它测 `browser-route.js` 会红 6 例，断言非自证。
 3. **安装链**——`install.sh --hooks` 复制 `post-compact.js`；`install-merge.js` 在检测到同目录 `post-compact.js` 时追加 `SessionStart` 条目，文件不存在则跳过（ask-first 闸门仍可单独安装）。同一处修掉幂等判断的旧缺陷：无 matcher 的条目拿 `'' === undefined` 比较恒为假，重跑会把 `UserPromptSubmit` 与 `Stop` 各加一份；改为两侧都归一成空串。
 4. **去重行为**——harness 对已在上下文中的同文本返回 `skipped_duplicate`，压缩后历史被替换即重新注入，静态文案不会每轮刷屏。

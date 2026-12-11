@@ -51,13 +51,14 @@ for (const [event, matcher, label] of WANT) {
 }
 
 // 压缩后自检：与闸门同目录的 post-compact.js 存在才注册（可选件，独立于 ask-first）。
+// 不写 matcher：文案对启动与压缩后都成立，且避免 matcher 取值随 harness 版本漂移导致静默不触发。
 const compactScript = path.join(path.dirname(installedScript), 'post-compact.js');
 let compactState = 'absent';
 if (fs.existsSync(compactScript)) {
   const arr = (c.hooks.events.SessionStart = c.hooks.events.SessionStart || []);
-  const exists = arr.some(e => (e.matcher || '') === 'compact' && (e.hooks || []).some(h => (h.args || []).some(a => String(a).includes('post-compact.js'))));
+  const exists = arr.some(e => (e.matcher || '') === '' && (e.hooks || []).some(h => (h.args || []).some(a => String(a).includes('post-compact.js'))));
   if (exists) compactState = 'already present';
-  else { arr.push(entry('SessionStart', 'compact', '压缩后自检注入', compactScript)); compactState = 'added'; }
+  else { arr.push(entry('SessionStart', undefined, '上下文自检注入', compactScript)); compactState = 'added'; }
 }
 
 fs.writeFileSync(cfg, JSON.stringify(c, null, 2));
