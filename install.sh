@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # agent-skills installer — copies skill folders into per-harness skill dirs, then
 # prints the AGENTS.md template blocks for manual pasting. Every action is copy/print
-# only, with one explicit opt-in: --hooks also installs the ask-first gate into
-# ~/.zcode/hooks/ and merges it into ZCode config.json (automatic backup, idempotent).
+# only, with one explicit opt-in: --hooks also installs the ask-first gate (plus the
+# optional post-compact hook) into ~/.zcode/hooks/ and merges it into ZCode config.json
+# (automatic backup, idempotent).
 #
 # Usage:
 #   ./install.sh --zcode [--claude] [--hooks]
@@ -55,6 +56,8 @@ if [ "$HOOKS" = "1" ]; then
     mkdir -p "$hookdir"
     cp hooks/askfirst-gate.js "$hookdir/askfirst-gate.js"
     echo "installed: hooks/askfirst-gate.js -> $hookdir/"
+    cp hooks/post-compact.js "$hookdir/post-compact.js"
+    echo "installed: hooks/post-compact.js -> $hookdir/"
     node hooks/install-merge.js "$cfg" "$NODE_BIN" "$hookdir/askfirst-gate.js"
     echo "note: hooks take effect in NEW sessions; the running session keeps its old config."
   fi
