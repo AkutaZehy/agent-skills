@@ -9,7 +9,7 @@
 - **strategic-coding**:随仓库初版收录(原独立仓库合并而来)。
 - **shell-hygiene**:2026-10-26 本机实测成文;2026-11-28 PowerShell 项去版本号化、单行处方改 pwsh7 优先,启动开销实测入档(bash ~80ms / pwsh ~380ms / 5.1 ~270ms)。
 - **negafix**:上游 v1.2.1(MIT)+ 本地中文检测段;2026-11-23 升 1.2.1+local.2(中文破折号密度与抽象名词化检测)。详见 [skills/negafix/CHANGELOG.md](../skills/negafix/CHANGELOG.md)。
-- **research-intake / publish-privacy-alert / test-hygiene / deliverable-medium**:随仓库收录;publish-privacy-alert 1.0.0(scan.sh 与 symlink 行为断言在册),其余细节见各自 SKILL.md / README。
+- **research-intake / publish-privacy-alert / test-hygiene / deliverable-medium**:随仓库收录;publish-privacy-alert 1.0.0(scan.sh 与 symlink 行为断言在册);research-intake 1.1.0(2026-12-19 free-search 失败后 DeepSeek 模型改用 WebSearch),其余细节见各自 SKILL.md / README。
 - **ctx-batch**:2026-11-25 新增,scan/read/run/page 四子命令;脚本 `skills/ctx-batch/scripts/ctx.py`。
 - **zcode-wallet**:2026-10-11 退役至 [deprecated/](../deprecated/)。
 

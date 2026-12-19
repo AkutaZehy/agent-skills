@@ -15,7 +15,7 @@
 
 ## 信息获取与浏览器路线
 
-- 网页搜索、抓取、文档读取优先 free-search MCP（`mcp__free-search__search` / `research` / `fetch` / `read_doc`）；server-fetch MCP 守 raw 直取与长页分页；两者被拒或失败按 research-intake 的降级链走，`WebSearch`/`WebFetch` 是 free-search 不可用或失败时的备用路径——会话内 free-search 连接失败或工具缺失时直接改用备用路径，不重试连撞（同一失败两连即换路）。检索路由、保真度阶梯与离线分型见 research-intake skill，Bash 纪律见 shell-hygiene skill。
+- 网页搜索、抓取、文档读取优先 free-search MCP（`mcp__free-search__search` / `research` / `fetch` / `read_doc`）；server-fetch MCP 守 raw 直取与长页分页；两者被拒或失败按 research-intake 的降级链走。free-search 失败或不可用后先检查自己是不是 DeepSeek 模型：是则调用 `WebSearch`（走 DeepSeek 服务端原生搜索），否则走 `WebFetch`/web_reader；会话内 free-search 连接失败或工具缺失时直接改用备用路径，不重试连撞（同一失败两连即换路）。检索路由、保真度阶梯与离线分型见 research-intake skill，Bash 纪律见 shell-hygiene skill。
 - 四类硬事实（版本号/兼容性、价格/额度/计费、平台政策与 API 行为、新库/冷门库用法）先检索再断言；检索不到的按 AI 协作节的"待定"档处置，不写进结论。
 - 浏览器默认走 browser-use：`mcp__node_repl__js`（ZCode 内嵌浏览器 IAB），入口 `agent.browsers.get("iab")` → `tab.goto` / `tab.playwright.domSnapshot` / `tab.screenshot`；每个 js cell 重新 bootstrap。截图管线与全部方法见 control-browser skill。
 - playwright MCP 只用于它的专属场景，判据是"这次要不要 console / network / mock / cookie / 上传 / PDF"：要则走 playwright MCP，否则 browser-use，同一任务可混用。能力边界全表与 IAB 时序坑见记忆 `browser-route-default-browser-use`、`zcode-tool-menu-mechanics`。

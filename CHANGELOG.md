@@ -4,6 +4,12 @@
 
 版本轴说明：v2 / v5 / v6 / v7 是协议（行为）版本；v3 / v4 / v4B / v4C 是 hook 门禁特性批次。两者曾共用 `vN` 标号，历史节按内容判断。
 
+## 2026-12-19 · research-intake 1.1.0：free-search 失败后 DeepSeek 模型改调 WebSearch
+
+1. **`skills/research-intake/SKILL.md`（1.0.0 → 1.1.0）**——联网工具路由补充模型分流：free-search 被拒（403/超时）或不可用时，先检查当前是不是 DeepSeek 模型，是则调用 `WebSearch`（走 DeepSeek 服务端原生搜索），其余情况继续走 web_reader → 浏览器 → 停下问用户。
+2. **`templates/agents-md-full.md` 与部署实例 `~/.zcode/AGENTS.md`**——信息获取节同步该分流规则：free-search 失败或不可用后，DeepSeek 模型调用 `WebSearch`，其他模型走 `WebFetch`/web_reader。
+3. **版本同步**——README 一览表、`docs/install.md` 版本表、`docs/history.md`、`hooks/test-docs.js` 版本断言同步为 1.1.0。
+
 ## 2026-12-11 · 新增 post-compact hook：压缩后自检注入
 
 1. **`hooks/post-compact.js`（新增，ZCode 单变体）**——注册到 `SessionStart`（不写 matcher，启动与压缩后都注入；文案对两种情形都成立），注入四行自检：可用工具以本轮工具表为准（deferred 工具走 `LocalToolSearch`）；断言工具不可用前先实际调用一次验证；AGENTS.md / 记忆索引 / skills 清单由 harness 注入；压缩前读过的文件只剩占位需重新 Read。依据：压缩只保留模型生成的摘要，工具调用轨迹消失；2026-12-11 会话审计中出现压缩后连续三轮自称"没有挂载 Bash"，而同一轮请求的工具表里 Bash / Read / Write / Edit 全在，且此前实际调用过 Bash 5 次。

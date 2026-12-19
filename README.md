@@ -35,7 +35,7 @@
 
 | Skill | 功能 | 附注 | 详细说明 |
 |---|---|---|---|
-| [research-intake](skills/research-intake/) | 多源调研的取材纪律：优先一手源（官方文档、仓库本体、论文原文），保真度阶梯文本>图片>PDF；arXiv 优先抓 HTML 全文（表格成真 markdown），仓库用 gh cli 直取，PDF 落盘抽文本再 grep——拿到可检索文本才算第一步完成；检索路由与离线分型处理见正文 | 版本 1.0.0 | [SKILL](skills/research-intake/SKILL.md) |
+| [research-intake](skills/research-intake/) | 多源调研的取材纪律：优先一手源（官方文档、仓库本体、论文原文），保真度阶梯文本>图片>PDF；arXiv 优先抓 HTML 全文（表格成真 markdown），仓库用 gh cli 直取，PDF 落盘抽文本再 grep——拿到可检索文本才算第一步完成；检索路由与离线分型处理见正文 | 版本 1.1.0 | [SKILL](skills/research-intake/SKILL.md) |
 | [publish-privacy-alert](skills/publish-privacy-alert/) | 对外发布（push/PR/release/发包）前的隐私关：scan.sh 确定性扫描 + 四类人工核对（身份联系/凭据密钥/基础设施拓扑/第三方权利）+ 交付物终扫。方法核心是数据与逻辑分离——skill 只装检测方法，真实标识全住在本机画像文件里永不入库；symlink 跟随扫描，盲区与"装了不等于万事大吉"写在明面 | 版本 1.0.0；画像文件自备、仅存本机 | [SKILL](skills/publish-privacy-alert/SKILL.md) |
 
 ### 效率工具
