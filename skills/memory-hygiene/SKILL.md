@@ -1,85 +1,47 @@
 ---
 name: memory-hygiene
-version: "1.1.0"
-description: Use when writing or editing memory files (auto-memory MEMORY.md and per-project memory/*.md), when a session produced decisions worth persisting, or when the user asks to review/curate/prune memories. Enforces positive framing, terminal-state over narrative, and size budgets so memories stay load-bearing instead of becoming session logs. Also governs functional prose (READMEs, plans, reports, docs): pair imperative negatives with a same-sentence positive alternative; human-voice prose (blogs, diaries) stays exempt. Audits defensive hedges: keep deterministic limits, rewrite decision-level hedges to terminal state, delete unverifiable claims that change no decision.
+version: "2.0.0"
+description: Write, update, audit and prune durable memory. Use terminal-state summaries, positive rules, scope and size budgets. Also applies to functional prose and defensive hedges. 触发词：记忆、归档、索引、记忆卫生。
 ---
 
 # Memory Hygiene
 
 ## Scope boundary: memory, functional prose, human-voice prose
 
-These rules govern memory files, whose reader is a future model session. Human-facing writing is not one bucket — the 2026-10-25 audit split it into two tiers:
-
-**Functional prose (README, plans, reports, docs, to-doc products) inherits the core disciplines.** The reader wants the current truth, so terminal-state-over-narrative applies: record what is; migration/process narrative ("原先存 os.tmpdir()，后改落 …") belongs in a changelog or a decision note, not a README. Imperative negatives ("不要手动编辑此文件") are allowed when they guard a real edge case, but pair the positive alternative in the same sentence ("请用生成器重建；不要手动编辑") — an unpaired "不要xxx" is exactly the dirt form the 2026-10-25 audit found accumulating in plan/report docs. askfirst-gate's 功能文卫生 advisory warns on the unpaired form at write time.
-
-**Human-voice prose (blog posts, diaries, personal-site copy) stays exempt.** Do not export these rules there: first-person emotion, narrative, and even complaints are trust-building assets, not pollution. A sanitize pass that strips voice from human-facing prose trades real credibility for a uniform AI register — and typically keeps the AI-flavored filler ("旨在/痛点/闭环"-style corporate fallback) while deleting exactly the lived experience a reader trusts. When reviewing a tone-down rewrite, audit it with the same suspicion as generated text, and restore the voice. The priming rationale stands: a human reader is never "primed" by a complaint the way a model is by a negative instruction — the functional-prose pairing rule exists for precision and terminal-state clarity, not for priming.
-
-Memories are injected into every future session. Each line you write either steers behavior or pollutes it. These rules come from a 2026-09-13 audit across 10 projects / 91 memory files that found three failure modes: memories that grew into append-style session logs (one file reached 134KB across 55 appends, one was rewritten 136 times in a single session), negative instructions that prime the exact mistakes they warn against, and vivid failure stories that re-inject the failure.
+Memory readers are future model sessions. Functional prose (README, plans, reports, docs, to-doc) likewise benefits from current facts and positive instructions. Human-voice prose (blogs, diaries, personal copy) preserves emotion, narrative and authorial style. For detailed writing examples and a review checklist, see [references/examples-and-audit.md](references/examples-and-audit.md).
 
 ## What belongs in memory
 
-Persist: user preferences and feedback (with the user's own words), durable project decisions and their rationale, terminal states (what shipped, what was decided, current numbers), reusable gotchas with their trigger condition, references to external resources.
-
-One memory = one topic. Update the existing file instead of creating a near-duplicate; hard-delete memories that turned out wrong.
+Save durable user preferences (quote accurately), project decisions with rationale, current states and numbers, reusable gotchas with trigger conditions, and resource pointers. Keep one topic per file, update the existing memory, and confirm hard deletion. Transient session work stays in context or project records.
 
 ## Write rules
 
-**State the behavior, not the ban.** LLMs have no suppression mechanism — "don't do X" injects X as an active concept. Rewrite:
-
-- "提交前禁止包含本机绝对路径" → "对外内容用相对路径与占位符书写" (the grep checklist stays as a tool section, not the rule itself)
-- "不要把探索过程当交付物" → "交付物=可行动结论，过程只留一行路径记录"
-- "不得使用 state_dict 的 requires_grad 过滤" → "存/载 ckpt 一律 named_parameters()+键名过滤"
-
-When a negative constraint is unavoidable (true edge cases, existing-behavior warnings), pair it with the positive alternative in the same sentence: "margin 门被否——用地板-only（顶分 <15 → null）".
-
-**Terminal state over narrative.** Record the decision and its final numbers, not the path of revisions. Iteration history belongs in one line: "终版=加权平均式（过程三案被否，详见归档）". A memory describing round 1→55 of a strategy reads as noise by round 20; the reader needs the round-55 answer plus which constraints produced it.
-
-**Minimal failure traces.** A lesson earns its place by its trigger condition and detection method, not by how badly it went. Keep: the rule, the one-line evidence ("30K 训练作废" suffices), the check that catches it early. Drop: multi-paragraph incident reconstructions, blame/tone words ("被点名批评", "连续三轮", "浪费"), and verbatim bad examples (one masked reference is enough — a quoted bad commit message re-teaches the bad pattern every recall). The user's verbatim words for preferences and standards are the exception: quote them, they are ground truth.
-
-**Record the terminal state, not a standing hedge.** A genuine unresolved attribution gets one low-priority line with a falsification condition ("归因收敛到 X 或 Y；判别=…；不阻塞主线"); delete a claim that is unverifiable and changes no decision. Retire guesses the moment data lands — a disproven hypothesis left in memory re-fights the battle next session.
+- State the positive practice. Pair necessary imperative negatives in functional prose with their positive alternative in the sentence.
+- Record final decisions, numbers and constraints. Move iteration history and long experiment records to a reference outside the always-recalled body.
+- Keep failure lessons as rule + one evidence line + detection method. Preserve user quotations verbatim.
+- For a genuine unresolved attribution, keep one low-priority line and a falsifiable condition. Retire contradicted guesses and discard claims that change no decision and cannot be tested.
+- Use valid `name`, `description`, `metadata.type`. Follow the harness's current file format (ZCode: `[Current Memory]` plus `[Memory History]`). Description is a short statement of the current rule. Preserve retired rule history as required by the harness.
 
 ## Where a memory goes
 
-Three buckets, chosen by where the fact stays true:
-
-- **Global** (`projects/default-<id>/memory/`): preferences, cross-project norms, environment facts and cross-project references — anything a session in any workspace must be able to recall.
-- **Project** (`projects/<project>-<hash>/memory/`): operational rules and facts that hold only inside that project.
-- **Sandbox** (`draft-*`): auto-memory for one conversation. No other session reads it, so treat it as scratch.
-
-Promotion: copy a sandbox memory into the global bucket only when it is cross-workspace reusable and not one-off. A constraint that held for one conversation (a quota limit, a one-session instruction) stays in the sandbox and is not typed `feedback`.
+- Global: `projects/default-<id>/memory/` for cross-workspace durable facts, preferences and resource pointers.
+- Project: `projects/<project>-<hash>/memory/` for project-specific decisions and rules.
+- Sandbox: `draft-*` for conversation-local facts. Promote only durable cross-workspace facts.
 
 ## The index is a build artifact
 
-`MEMORY.md` is rendered from frontmatter by `tools/memory-index.py`; the generator is the only writer. The index carries the always-read tier (`type: feedback` and `type: user`); every other memory stays out of it and is found by grep over the bucket.
+ZCode's native `MEMORY.md` lists files from frontmatter names and descriptions. The native generator owns it. A session receives its current index, with client truncation on large indexes. The core file contents enter context when recalled.
 
-- To change what a line says, edit the file's `title` or `description`, then regenerate.
-- `python tools/memory-index.py --check` exits 0 when the index matches and 1 when it has drifted; run it before reading the index and rebuild on 1.
-- `supersedes: <name>` marks that a newer memory replaces an older one. Both files stay on disk and the index shows the newest; retiring a memory means superseding it, not waiting for a date.
+For a compact feedback/user view, use `python tools/memory-index.py [--dir <memory-dir>] --dry-run` (prints the view) or omit `--dry-run` to write the separate `memory-essential-index.md` beside `memory/`. `--check` compares this derived view (exit 0 matches, 1 drift, 2 error). Run it after changes when maintaining the derived file. Resolve its links relative to the project bucket root. The helper is independent of the native index.
 
-## Archiving changes visibility, not location
+To shrink an index, shorten the source description or consolidate related memories. Preserve the active rule and record superseded rules in the harness's history format. When a reference is needed, follow the corresponding source filename. Other harnesses use their own index generator or recall mechanism.
 
-A memory leaves the index by being filtered out at generation time; the file stays in `memory/` and remains reachable by grep. A physical move into `memory/archive/YYYY-MM/` is reserved for content confirmed dead (a closed deadline, a superseded decision) — only then does the default grep scope stop seeing it.
+## Size budgets and archives
 
-## Size budgets
+- Single memory file: ~8KB soft cap. Rewrite oversized files to current state + decisions + gotchas + pointers. Preserve complete history in sibling `memory-archive/<name>.md` outside routine recall, with a precise link from the live file.
+- Description: aim for one short line (≤120 characters for an index entry where practical), stating the fact, current rule and reference if needed. Index target ≤10KB.
+- Keep detailed functional documents in their owning project. Move detail first, condense second, and increase budgets only for justified cases.
 
-- Single memory file: soft cap ~8KB. When an update would push a file past it, rewrite the file to terminal state and move the full history to `memory-archive/<name>.md` (sibling of memory/, never indexed) — archive is the fallback, the live file must stand alone.
-- MEMORY.md index line: one line, ≤120 chars, what-it-is + current status + pointer. The index is loaded every session; a 5000-char index line is a memory file pretending to be an index.
-- Index file: ≤10KB total. Extra detail lives in the memory files, reachable via one Read.
-- Functional docs (READMEs, plans, reports) carry budgets too: when one is over, relocate content to its owning tier first, condense what stays second, raise the budget last. Ceilings are guardrails, not reduction targets.
+## Update and review
 
-## Update mechanics
-
-- Prefer Edit over Write for incremental changes; prefer a full rewrite (Write) when the file has become a log — restructure to: current state → decisions → gotchas → pointers.
-- Keep frontmatter valid: `name`, `description`, `metadata.type`. The description is the recall hook — make it say what the memory is for, positively, without dumping the whole content into it.
-- After editing memories, sync the MEMORY.md index lines in the same turn.
-- Session-scoped churn (file paths that changed, build hiccups, mid-conversation back-and-forth) stays out of memory unless it generalizes.
-
-## Review pass (when asked to audit)
-
-1. Size: `wc -c */memory/*.md` — anything over the ~8KB soft cap is a rewrite candidate.
-2. Negative density: grep for 不要|禁止|避免|不得|别再|严禁|never|don't — each hit is a rewrite candidate unless paired with its positive alternative.
-3. Defensive hedges: grep for 不能|无法|未验证|待验证 — keep deterministic facts and genuine limits; rewrite a decision-level hedge into terminal state plus one falsification condition; delete an unverifiable claim that changes no decision.
-4. Narrative smell: grep for 被点名|教训|作废|浪费|错误|事故 — keep the rule, compress the story.
-5. Stale hooks: expired deadlines, superseded versions, "待办" already done — update or delete.
-6. Structural damage: frontmatter interrupted by body text, stray line-number prefixes (e.g. a literal `29\t`), broken list lines in MEMORY.md.
-7. Verify against the session log when a memory claims "user said/decided" — in ZCode, rollout files live under `~/.zcode/cli/rollout/`.
+Prefer Edit for small updates and complete rewrites for logs. Keep source records and the derived view consistent. Inspect the native index's state with its actual generator semantics. For audit requests, read [references/examples-and-audit.md](references/examples-and-audit.md), checking size, negative density, defensive hedges, narrative, stale facts, format and user quotations against the source session. ZCode rollout files live under `~/.zcode/cli/rollout/`.

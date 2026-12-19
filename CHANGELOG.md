@@ -4,6 +4,13 @@
 
 版本轴说明：v2 / v5 / v6 / v7 是协议（行为）版本；v3 / v4 / v4B / v4C 是 hook 门禁特性批次。两者曾共用 `vN` 标号，历史节按内容判断。
 
+## 2026-12-19 · 上下文精简与独立记忆必读视图
+
+1. **ask-first 协议 v7 / 文档修订 7.0.1**。SKILL.md 提供共有协议入口，完整中英文版本分别存于 `references/zh-cn.md` 和 `references/en.md`，按当前语言和门禁选择。
+2. **negafix 1.2.1+local.3、shell-hygiene 1.0.1、memory-hygiene 2.0.0**。日常写作、Windows 操作、记忆维护使用简短入口，完整检测与审计协议、实测例表、记忆审查案例按需读取。memory-hygiene 的主要版本对应索引工具默认输出和所有权的变更。
+3. **AGENTS.md 结构正本**。常驻行为约束与触发条件集中在 `templates/agents-md-full.md`，完整派发及发布同步 SOP 位于 `templates/references/`。
+4. **独立索引视图**。`tools/memory-index.py` 将 feedback/user 必读视图生成到源目录旁的 `<目录名>-essential-index.md`，支持 `--check`、`--dry-run`。原生 `MEMORY.md` 由客户端维护。`tools/test-memory-index.py` 验证源索引保留、类型过滤、不同目录的输出隔离和检查结果。
+
 ## 2026-12-19 · research-intake 1.1.0：free-search 失败后 DeepSeek 模型改调 WebSearch
 
 1. **`skills/research-intake/SKILL.md`（1.0.0 → 1.1.0）**——联网工具路由补充模型分流：free-search 被拒（403/超时）或不可用时，先检查当前是不是 DeepSeek 模型，是则调用 `WebSearch`（走 DeepSeek 服务端原生搜索），其余情况继续走 web_reader → 浏览器 → 停下问用户。

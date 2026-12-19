@@ -6,18 +6,17 @@
 
 本机（Windows + Git Bash）上跑 Bash / PowerShell / Python / Node 命令时的操作纪律，覆盖：MSYS 路径转换与三种路径形态、空格与中文与撇号的引号处理、heredoc 与 `-c` 转义、Python 与 PowerShell 5.1 / pwsh 7 的输出编码、预期非零退出码与真错的区分、破坏性操作前的备份与回滚，以及一条命令一次做完时的六项预检；第 11 节另给输出落盘与批量纪律（ctx-batch、日志落盘）。
 
-SKILL.md 里的每条规则都带本机实测值（bash 5.3.15 cygwin、ugrep 7.8.4 包装的 grep、Python 3.12.9、PowerShell 5.1（powershell，兼容保留）与 pwsh 7（优先使用）、Node v26.7.0、gh 已登录、cmd 代码页 936），每条给正例与反例。
+SKILL.md 提供常用处方与章节指针。完整本机实测表、11 节操作细节和正反例见 [Windows examples](references/windows-examples.md)，按当前故障选读。
 
 ## 安装
 
 ```bash
 # 脚本方式（默认 SKILLS 列表含 shell-hygiene）
 ./install.sh --zcode
-./install.sh --dsh
 ./install.sh --claude
 
-# 手动方式
-cp skills/shell-hygiene/SKILL.md ~/.zcode/skills/shell-hygiene/SKILL.md
+# 手动方式：入口与完整示例整目录安装
+cp -r skills/shell-hygiene ~/.zcode/skills/
 ```
 
 本 skill 是工具型 skill：事件驱动，description 触发词就是启动条件，无需 AGENTS.md 引用块。

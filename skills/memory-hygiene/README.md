@@ -44,11 +44,11 @@ cp -r skills/memory-hygiene ~/.claude/skills/
 
 **大小预算**：单文件软上限 ~8KB，超了就重写为终态、全史挪到 `memory-archive/`（索引外）；索引行 ≤120 字符；索引文件 ≤10KB。
 
-**审计模式**（skill 内含完整 grep 清单）：大小扫描 → 否定词密度 → 防御性表述（不能/无法/未验证）→ 叙事气味（被点名/教训/作废/浪费）→ 过期钩子 → 结构损伤 → 对会话日志核验"用户说过/定过"。
+**审计模式**：按 [完整审计与写作示例](references/examples-and-audit.md) 检查大小、否定词密度、防御性表述、叙事、过期事实、结构与用户原话。
 
-## 设计取舍：为什么读侧交给 harness 内置、写侧靠规范
+## 记忆索引与必读视图
 
-本 skill 刻意不含任何 hook。读侧（会话启动自动注入记忆索引）是 harness 内置能力，hook 召回与之重叠 90%；写侧如果做成固定时机强制写入（AOP 式"memory 夹工作流"），在加上预算约束之前只会把流水账问题自动化。所以正确的分工是：**读侧全自动，写侧由 agent 按规范判断**——本 skill 就是那个规范。
+原生 `MEMORY.md` 由客户端根据各记忆文件的 frontmatter 生成。使用简短 `description` 控制自动注入体积。`python tools/memory-index.py --dry-run` 输出独立的 feedback/user 必读视图，省略该参数写入 memory/ 同级的 `memory-essential-index.md`；`--check` 校验该视图。写入规范由 SKILL.md 提供，详细记录留在项目资料或 memory-archive/ 中。
 
 ## License
 

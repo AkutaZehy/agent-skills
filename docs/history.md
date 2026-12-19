@@ -4,11 +4,11 @@
 
 ## skills
 
-- **ask-first**:反问协议演进 v2(2026-09-28)→ v3(10-02)→ v4/v4B/v4C(10-04)→ v5(10-11)→ v6(10-15)→ v7(10-25);配套 ZCode 变体闸门 askfirst-gate.js 同步演进,测试台 test-gate.js 76 例。
-- **memory-hygiene**:2026-09-28 随 v2 并入;2026-10-27 记忆分层、生成索引与同步 SOP;版本 1.0.0。
+- **ask-first**:反问协议 v2→v7，2026-12-19 文档修订 7.0.1，精简共有入口与中英文独立参考；ZCode 闸门 askfirst-gate.js，test-gate.js 76 例。
+- **memory-hygiene**:2026-10-27 记忆分层、索引与同步 SOP；1.1.0 增补防御性表述规则；2.0.0 为简短入口、审计参考、独立 feedback/user 必读视图。索引工具默认输出独立视图。
 - **strategic-coding**:随仓库初版收录(原独立仓库合并而来)。
-- **shell-hygiene**:2026-10-26 本机实测成文;2026-11-28 PowerShell 项去版本号化、单行处方改 pwsh7 优先,启动开销实测入档(bash ~80ms / pwsh ~380ms / 5.1 ~270ms)。
-- **negafix**:上游 v1.2.1(MIT)+ 本地中文检测段;2026-11-23 升 1.2.1+local.2(中文破折号密度与抽象名词化检测)。详见 [skills/negafix/CHANGELOG.md](../skills/negafix/CHANGELOG.md)。
+- **shell-hygiene**:2026-10-26 本机实测；2026-11-28 PowerShell 处方更新；1.0.1 入口集中常用规则，完整实测和正反例参见 references/windows-examples.md。
+- **negafix**:上游 v1.2.1(MIT)与本地中文检测扩展；1.2.1+local.2 增加破折号与抽象名词化规则；1.2.1+local.3 按需加载检测、审计和修复参考。详见 [skills/negafix/CHANGELOG.md](../skills/negafix/CHANGELOG.md)。
 - **research-intake / publish-privacy-alert / test-hygiene / deliverable-medium**:随仓库收录;publish-privacy-alert 1.0.0(scan.sh 与 symlink 行为断言在册);research-intake 1.1.0(2026-12-19 free-search 失败后 DeepSeek 模型改用 WebSearch),其余细节见各自 SKILL.md / README。
 - **ctx-batch**:2026-11-25 新增,scan/read/run/page 四子命令;脚本 `skills/ctx-batch/scripts/ctx.py`。
 - **zcode-wallet**:2026-10-11 退役至 [deprecated/](../deprecated/)。

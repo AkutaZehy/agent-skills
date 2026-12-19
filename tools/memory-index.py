@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Render MEMORY.md from memory frontmatter.
+"""Render a compact feedback/user view from memory frontmatter.
 
-The index carries only the always-read tier (`type: feedback` and `type: user`).
-Every other memory stays out of the index and is found by grep over the bucket.
+The view is written to <directory-name>-essential-index.md beside the source directory
+(e.g. memory-essential-index.md beside memory/).
+The harness owns MEMORY.md within memory/ and may regenerate it independently.
 
 usage: memory-index.py [--dir PATH] [--check] [--dry-run]
 exit:  0 ok / 1 drift (--check) / 2 usage or IO error
 
-Contract: the generator is the only writer of MEMORY.md. To change a line,
-edit the memory file's `title` or `description`, then regenerate.
+Links in the view are relative to the project bucket root.
 """
 
 import argparse
@@ -61,6 +61,7 @@ def parse_frontmatter(path):
 
 
 def render(directory):
+    directory_name = os.path.basename(os.path.abspath(directory))
     entries = []
     skipped = 0
     for filename in sorted(os.listdir(directory)):
@@ -73,12 +74,12 @@ def render(directory):
         if fields["type"] not in ALWAYS_READ or fields["status"] == "closed":
             continue
         label = (fields["title"] or fields["name"])[:TITLE_MAX]
-        entries.append("- [%s](%s)" % (label, filename))
+        entries.append("- [%s](%s)" % (label, directory_name + "/" + filename))
 
     lines = [
-        "# 记忆索引（生成物，勿手改）",
+        "# 记忆必读视图（生成物）",
         "",
-        "由 `tools/memory-index.py` 从 frontmatter 生成，只收 `type: feedback` 与 `type: user`。",
+        "由 `tools/memory-index.py` 从源文件生成，只收 `type: feedback` 与 `type: user`。原生 `MEMORY.md` 由 harness 维护。",
         "",
         "## 必读（%d 条）" % len(entries),
         "",
@@ -86,8 +87,8 @@ def render(directory):
     lines.extend(entries or ["- （无）"])
     lines.extend([
         "",
-        "> 其余条目按需检索：`grep -rli --include='*.md' -E '关键词1|关键词2' <memory 目录>`。",
-        "> 改记忆改文件本身（`title` / `description`）再重跑生成器，索引不是手写入口。",    ])
+        "> 其他条目按需检索 memory/。修改源文件后用生成器重建此视图。",
+    ])
     if skipped:
         lines.append("> 本目录另有 %d 个文件缺 frontmatter，未纳入索引。" % skipped)
     return "\n".join(lines) + "\n"
@@ -109,7 +110,8 @@ def main():
         print("error: not a directory: %s" % directory, file=sys.stderr)
         return 2
 
-    target = os.path.join(directory, "MEMORY.md")
+    absolute_directory = os.path.abspath(directory)
+    target = os.path.join(os.path.dirname(absolute_directory), os.path.basename(absolute_directory) + "-essential-index.md")
     rendered = render(directory)
     try:
         with open(target, encoding="utf-8") as handle:

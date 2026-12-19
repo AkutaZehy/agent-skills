@@ -28,11 +28,12 @@ function lacks(rel, needle) {
 // ── ask-first 版本单一源 ──
 const skill = read('skills/ask-first/SKILL.md');
 const frontmatter = (skill.split('---')[1] || '');
-const english = skill.split('# 中文版')[0] || '';
+const englishRef = 'skills/ask-first/references/en.md';
 ok('SKILL frontmatter records protocol v7', /version:\s*"7"/.test(frontmatter));
 ok('SKILL states current protocol v7', skill.includes('当前协议版本：v7'));
-ok('SKILL English has the minimum complete set', english.includes('minimum complete set'));
+ok('English protocol reference has the minimum complete set', fs.existsSync(path.join(ROOT, englishRef)) && has(englishRef, 'minimum complete set'));
 ok('SKILL Chinese has the minimum complete set', skill.includes('最小完备集'));
+ok('SKILL links to both protocol references', skill.includes('references/en.md') && skill.includes('references/zh-cn.md') && fs.existsSync(path.join(ROOT, 'skills/ask-first/references/zh-cn.md')));
 
 ok('root README names protocol v7', has('README.md', '反问协议 v7') && lacks('README.md', '反问协议 v2'));
 ok('ask-first README names protocol v7', has('skills/ask-first/README.md', '反问协议 v7') && lacks('skills/ask-first/README.md', '反问协议 v2'));
@@ -88,19 +89,20 @@ ok('templates index lists output-style', has('templates/README.md', 'output-styl
 ok('templates index marks zcode-wallet retired', lacks('templates/README.md', 'zcode-wallet 无需引用块') && has('templates/README.md', 'zcode-wallet 已于'));
 
 // ── 其他 skill 的版本/描述同步 ──
-ok('negafix metadata records the local patch', has('skills/negafix/SKILL.md', 'version: "1.2.1+local.2"'));
-ok('negafix changelog records the local patch', has('skills/negafix/CHANGELOG.md', '## [1.2.1+local.2]'));
+ok('negafix metadata records the local patch', has('skills/negafix/SKILL.md', 'version: "1.2.1+local.3"'));
+ok('negafix changelog records the local patch', has('skills/negafix/CHANGELOG.md', '## [1.2.1+local.3]'));
+ok('ask-first metadata records the document revision', /revision:\s*"7\.0\.1"/.test(frontmatter));
 
 // ── skill 版本表与 frontmatter 一致（版本叙述不漂移） ──
 const versionRows = {
-  'memory-hygiene': '1.1.0',
+  'memory-hygiene': '2.0.0',
   'ask-first': '7',
   'strategic-coding': '1.0.0',
   'research-intake': '1.1.0',
   'publish-privacy-alert': '1.0.0',
   'test-hygiene': '1.0.0',
-  'negafix': '1.2.1+local.2',
-  'shell-hygiene': '1.0.0',
+  'negafix': '1.2.1+local.3',
+  'shell-hygiene': '1.0.1',
   'deliverable-medium': '1.0.0',
   'ctx-batch': '1.0.0',
 };

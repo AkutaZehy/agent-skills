@@ -21,7 +21,9 @@ SKILLS="ask-first" ./install.sh --zcode  # 只装一个
 
 negafix 是第三方 skill（上游 Ihor Orlovskyi v1.2.1，MIT）加本地中文检测段的补丁版；上游出新版覆盖安装副本会丢中文段，以本仓库 `skills/negafix/` 为正本重拷。
 
-**templates**：安装结束会打印所选 skill 的 AGENTS.md 引用块；另有 [templates/output-style.md](../templates/output-style.md)——输出风格三行的正本，跨 harness 通用，贴进各 harness 的输出风格节或等价位置；[templates/agents-md-full.md](../templates/agents-md-full.md)——作者的用户级 AGENTS.md 完整实例（结构正本），按需裁剪，`[机器私有]` 标注行是部署侧增补示例、不同步回模板。
+**templates**：安装结束会打印所选 skill 的 AGENTS.md 引用块；[templates/output-style.md](../templates/output-style.md) 提供输出风格，[templates/agents-md-full.md](../templates/agents-md-full.md) 是用户级 AGENTS.md 的结构正本。采用完整实例时，将 `templates/references/` 下两个参考文件部署到 `~/.zcode/references/`（其他 harness 按对应路径），供派发和发布时读取。部署侧设置仅存本地。技能目录整目录安装，以便 `references/` 随入口可用。
+
+**记忆必读视图**：`python tools/memory-index.py [--dir <memory-dir>] --dry-run` 输出 feedback/user 条目，省略 `--dry-run` 生成源目录旁的 `<目录名>-essential-index.md`（通常为 `memory-essential-index.md`），`--check` 校验该视图。ZCode 原生 `memory/MEMORY.md` 由客户端维护，精简描述通过源记忆 frontmatter 完成。
 
 ## Hooks
 
@@ -43,14 +45,14 @@ negafix 是第三方 skill（上游 Ihor Orlovskyi v1.2.1，MIT）加本地中�
 
 | Skill | 版本 |
 |---|---|
-| memory-hygiene | 1.1.0 |
+| memory-hygiene | 2.0.0 |
 | ask-first | 7 |
 | strategic-coding | 1.0.0 |
 | research-intake | 1.1.0 |
 | publish-privacy-alert | 1.0.0 |
 | test-hygiene | 1.0.0 |
-| negafix | 1.2.1+local.2 |
-| shell-hygiene | 1.0.0 |
+| negafix | 1.2.1+local.3 |
+| shell-hygiene | 1.0.1 |
 | deliverable-medium | 1.0.0 |
 | ctx-batch | 1.0.0 |
 

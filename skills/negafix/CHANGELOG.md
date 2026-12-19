@@ -3,6 +3,10 @@
 All notable changes to the `negafix` skill. Versions refer to `metadata.version`
 in SKILL.md. This file is for maintainers and is never loaded by agents using the skill.
 
+## [1.2.1+local.3] - 2026-12-19
+
+Compact entrypoint for everyday writing. Language-specific detection, the complete audit/fix contract, and enforcement examples are available as separate reference files. The existing verdicts, score formula, detection thresholds, and advisory hook remain part of the skill.
+
 ## [1.2.1+local.2] - 2026-11-23
 
 Local extension; upstream 1.2.1 and local.1 behavior unchanged.

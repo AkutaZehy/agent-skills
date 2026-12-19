@@ -11,7 +11,7 @@
 1. **2026-09-23**：约 565 万字思维链扫描发现，"Better:/Simpler:" 型冒号提议出现后约 85% 被采纳（最该盯的换方案信号），而看着最危险的 "what if / how about" 约 78% 是自检疑问；一次实测里语义换手 3 次、模型自报 0 次。
 2. **2026-09-28 复盘**：v1 的在飞翻转计数器（思维里维护 tally 行）装入后 5 天，反问 0 次、计数行只出现 3 次且是收尾汇报式回声——**模型对"正在进行的思考"做可靠的语义自计是不可执行的**，规则在场不等于触发。v2 因此把触发从模型内挪到任务结构上：开工三件套、读→改漂移闸门、可选的外置 hook 闸门（见下）。
 
-思考语言因模型而异（GLM 中文思考多，MiMo/DeepSeek 全英文思考），所以 SKILL.md 内含 English 与 中文 两个等价版本。
+SKILL.md 提供共有的精简协议入口，完整等价条文分别见 [中文参考](references/zh-cn.md) 与 [English reference](references/en.md)。按当前输出语言与任务需要选读。协议 v7，文档修订 7.0.1。
 
 ## 安装
 
@@ -19,12 +19,12 @@
 # 脚本方式（含 AGENTS.md 模板打印与可选闸门安装）
 ./install.sh --zcode --hooks     # 仓库根目录；--hooks 装 ZCode 结构闸门，可省略
 
-# 手动方式
-cp skills/ask-first/SKILL.md ~/.zcode/skills/ask-first/SKILL.md
-cp skills/ask-first/SKILL.md ~/.claude/skills/ask-first/SKILL.md
+# 手动方式：入口与完整参考整目录安装
+cp -r skills/ask-first ~/.zcode/skills/
+cp -r skills/ask-first ~/.claude/skills/
 ```
 
-行为规则需要每次会话在场：把 [templates/ask-first.md](../../templates/ask-first.md)（开工三件套整段）贴进用户级 AGENTS.md / CLAUDE.md。想要结构化提醒（开工、第一次落笔、收尾三个时刻注入，软规则之外多一道闸）就加 `--hooks`（装 ZCode 变体 `hooks/askfirst-gate.js`）；DSH 变体 `hooks/askfirst-gate.dsh.js` 需手工注册进 dsh 的 `hooks.json`。
+行为规则需要每次会话在场。将 [templates/ask-first.md](../../templates/ask-first.md) 贴入 AGENTS.md / CLAUDE.md。安装 `--hooks` 可启用 ZCode 的 `hooks/askfirst-gate.js`；历史 DSH 变体位于 `deprecated/askfirst-gate.dsh.js`。
 
 ## 协议摘要
 
@@ -34,7 +34,7 @@ v5 起另含交叉确认与两个新类型：hook 注入关键词初判标签时
 
 v7 起（2026-10-25 审计驱动）：开工文案以"最小完备集=类型+Done when+无分叉"为前置；unknown/读/检索/描述轮补轻提醒；功能文卫生 advisory 在 user 区 prose 落笔时提醒。
 
-DSH 实机适配（环境前缀剥离、闸门状态选址、记忆写入提醒）见 CHANGELOG 的 v6 节；v7 的协议变更见 v7 节。当前行为见 SKILL.md 第 6 节与仓库 README 的 hooks 节。
+DSH 实机适配见 CHANGELOG 的 v6 节。完整协议、变更门禁及例外见 [中文参考 §6](references/zh-cn.md) 或 [English §6](references/en.md) 与仓库安装说明。
 
 ## License
 
